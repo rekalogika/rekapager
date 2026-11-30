@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace Rekalogika\Rekapager\ApiPlatform;
 
+use Rekalogika\Rekapager\Symfony\RekapagerSymfonyBridge;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
 final class RekalogikaRekapagerApiPlatformBundle extends Bundle
@@ -21,5 +23,13 @@ final class RekalogikaRekapagerApiPlatformBundle extends Bundle
     public function getPath(): string
     {
         return \dirname(__DIR__);
+    }
+
+    #[\Override]
+    public function build(ContainerBuilder $container): void
+    {
+        parent::build($container);
+
+        RekapagerSymfonyBridge::registerCompilerPasses($container);
     }
 }

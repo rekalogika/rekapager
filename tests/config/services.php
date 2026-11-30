@@ -30,7 +30,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     $services
         ->load('Rekalogika\\Rekapager\\Tests\\App\\', '../src/App/')
-        ->exclude('../src/App/{Entity,Exception}');
+        ->exclude('../src/App/{Entity,Exception,PageIdentifier/CustomPageIdentifier.php}');
 
     $services->set(DebugToolbarReplacerSubscriber::class)
         ->args([service('kernel')])

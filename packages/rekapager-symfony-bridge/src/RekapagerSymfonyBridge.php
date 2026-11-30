@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Rekalogika\Rekapager\Symfony;
 
+use Rekalogika\Rekapager\Symfony\DependencyInjection\PageIdentifierEncoderIndexPass;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
@@ -29,5 +30,21 @@ final class RekapagerSymfonyBridge
         );
 
         $loader->load('encoders.php');
+    }
+
+    /**
+     * Registers the compiler passes required by the services loaded in
+     * `loadServices()`. Must be called from a bundle's `build()` method. Safe
+     * to call more than once.
+     */
+    public static function registerCompilerPasses(ContainerBuilder $container): void
+    {
+        foreach ($container->getCompilerPassConfig()->getPasses() as $pass) {
+            if ($pass instanceof PageIdentifierEncoderIndexPass) {
+                return;
+            }
+        }
+
+        $container->addCompilerPass(new PageIdentifierEncoderIndexPass());
     }
 }
