@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Rekalogika\Rekapager\Bundle;
 
 use Rekalogika\Rekapager\Bundle\DependencyInjection\RemoveMissingDepsPass;
+use Rekalogika\Rekapager\Symfony\RekapagerSymfonyBridge;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
@@ -31,5 +32,6 @@ final class RekalogikaRekapagerBundle extends Bundle
         parent::build($container);
 
         $container->addCompilerPass(new RemoveMissingDepsPass());
+        RekapagerSymfonyBridge::registerCompilerPasses($container);
     }
 }

@@ -18,6 +18,7 @@ use Rekalogika\Rekapager\Contracts\PageIdentifierEncoderResolverInterface;
 use Rekalogika\Rekapager\Implementation\PageIdentifierEncoderResolver;
 use Rekalogika\Rekapager\Keyset\PageIdentifierEncoder\SymfonySerializerKeysetPageIdentifierEncoder;
 use Rekalogika\Rekapager\Offset\OffsetPageIdentifierEncoder;
+use Rekalogika\Rekapager\Symfony\DependencyInjection\PageIdentifierEncoderIndexPass;
 use Rekalogika\Rekapager\Symfony\PageIdentifierEncoderLocator;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\Serializer\Encoder\DecoderInterface;
@@ -52,8 +53,8 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         )
         ->args([
             tagged_locator(
-                'rekalogika.rekapager.page_identifier_encoder',
-                defaultIndexMethod: 'getIdentifierClass',
+                PageIdentifierEncoderIndexPass::TAG,
+                indexAttribute: PageIdentifierEncoderIndexPass::INDEX_ATTRIBUTE,
             ),
         ]);
 
@@ -66,12 +67,12 @@ return static function (ContainerConfigurator $containerConfigurator): void {
                 service(EncoderInterface::class),
                 service(DecoderInterface::class),
             ])
-            ->tag('rekalogika.rekapager.page_identifier_encoder');
+            ->tag(PageIdentifierEncoderIndexPass::TAG);
     }
 
     if (class_exists(OffsetPageIdentifierEncoder::class)) {
         $services
             ->set(OffsetPageIdentifierEncoder::class)
-            ->tag('rekalogika.rekapager.page_identifier_encoder');
+            ->tag(PageIdentifierEncoderIndexPass::TAG);
     }
 };
